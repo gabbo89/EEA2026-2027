@@ -11,7 +11,7 @@ Each tutorial page contains boxes like this one, placed at the moment of the les
 {% include wooclap.html id="L1-Q1" question=q %}
 ```
 
-The box shows the question number, the question text and the link `wooclap.com/<event code>`. The answer options are shown only in Wooclap, so students vote before they see the discussion.
+The box shows the question number, the question text and the link `app.wooclap.com/<event code>`. The answer options are shown only in Wooclap, so students vote before they see the discussion.
 
 Settings in `_config.yml`:
 

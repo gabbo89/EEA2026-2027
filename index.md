@@ -18,7 +18,7 @@ For each lesson (arguments) we will explore a different aspect of epigenomics an
 {: .wooclap-title }
 > Live questions
 >
-> During the lessons you will find boxes marked **Live question**. Open [wooclap.com/{{ site.wooclap.event_code }}](https://www.wooclap.com/{{ site.wooclap.event_code }}) on your phone or laptop (no account needed) and vote when we reach the box. Try to answer *before* running the command or opening the answer: wrong predictions are the most useful ones!
+> During the lessons you will find boxes marked **Live question**. Open [app.wooclap.com/{{ site.wooclap.event_code }}](https://app.wooclap.com/{{ site.wooclap.event_code }}) on your phone or laptop (no account needed) and vote when we reach the box. Try to answer *before* running the command or opening the answer: wrong predictions are the most useful ones!
 {% endif %}
 
 

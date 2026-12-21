@@ -63,7 +63,7 @@ callouts:
 # Set enabled: false to hide all the live-question boxes (e.g. after the course).
 wooclap:
   enabled: true
-  event_code: "EEA2027"   # replace with the code of your Wooclap event
+  event_code: "SPEKSGB"   # code of the Wooclap event (participants join at app.wooclap.com/SPEKSGB)
 
 footer_content: "Copyright &copy; 2027 Gabriele Magris."
 
