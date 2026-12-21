@@ -1,0 +1,115 @@
+/* Custom styles for the EEA tutorial site (loaded by _includes/head_custom.html).
+   Colours follow the theme chosen by the visitor: html.light-mode / html.dark-mode. */
+
+:root {
+  --eea-toc-text: #5c5962;
+  --eea-toc-active: #7253ed;
+  --eea-toc-border: #e6e1e8;
+  --eea-code-bg: #f6f8fa;
+}
+html.dark-mode {
+  --eea-toc-text: #959396;
+  --eea-toc-active: #2c84fa;
+  --eea-toc-border: #44434d;
+  --eea-code-bg: rgba(255, 255, 255, 0.04);
+  color-scheme: dark;
+}
+
+/* ---------- Dark mode fixes ---------- */
+
+/* The UniUD logo has dark lettering: give it a light background in dark mode */
+html.dark-mode .site-logo {
+  background-color: #fff;
+  border-radius: 4px;
+  box-shadow: 0 0 0 4px #fff;
+}
+
+/* Screenshots and plots with transparent background stay readable */
+html.dark-mode .main-content img {
+  background-color: #fff;
+  border-radius: 2px;
+}
+
+/* ---------- Answers (details blocks) ---------- */
+details.answer summary { cursor: pointer; padding: 0.25rem 0.5rem; border-radius: 4px; display: inline-block; }
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer .summary-label { font-weight: 600; }
+details.answer > div { margin-top: 0.5rem; }
+details.answer pre, details.answer code { background: var(--eea-code-bg); padding: 0.75rem; border-radius: 4px; overflow: auto; }
+
+/* ---------- Theme toggle button ---------- */
+#theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ---------- "On this page" right panel (assets/js/page-toc.js) ---------- */
+.page-toc { display: none; }
+
+@media (min-width: 1350px) {
+  /* Re-centre sidebar + content + panel, leaving 280px on the right for the panel
+     (Just the Docs: $nav-width 264px, $content-width 800px). */
+  html.has-page-toc .side-bar {
+    width: calc((100% - 264px - 800px - 280px) / 2 + 264px);
+  }
+  html.has-page-toc .main {
+    margin-left: calc((100% - 264px - 800px - 280px) / 2 + 264px);
+  }
+
+  .page-toc {
+    display: block;
+    position: fixed;
+    top: 4.5rem;
+    right: calc((100% - 264px - 800px - 280px) / 2 + 16px);
+    width: 248px;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+    padding: 0 0 0 0.9rem;
+    border-left: 1px solid var(--eea-toc-border);
+    font-size: 0.8rem;
+    line-height: 1.35;
+    z-index: 5;
+  }
+  .page-toc-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--eea-toc-text);
+  }
+  .page-toc-questions { margin-top: 1.25rem; }
+  .page-toc ul { list-style: none; margin: 0; padding: 0; }
+  .page-toc li { margin: 0; padding: 0; }
+  .page-toc li::before { content: none !important; }
+  .page-toc a {
+    display: block;
+    padding: 0.2rem 0 0.2rem 0.5rem;
+    margin-left: -0.95rem;
+    border-left: 2px solid transparent;
+    color: var(--eea-toc-text);
+    text-decoration: none;
+  }
+  .page-toc a:hover { color: var(--eea-toc-active); }
+  .page-toc a.active {
+    color: var(--eea-toc-active);
+    border-left-color: var(--eea-toc-active);
+    font-weight: 600;
+  }
+  .page-toc .page-toc-level-2 a { padding-left: 1.25rem; }
+  .page-toc .page-toc-level-3 a { padding-left: 2rem; font-size: 0.75rem; }
+  .page-toc-qlist { display: flex; flex-wrap: wrap; gap: 0.25rem; padding-top: 0.1rem !important; }
+  .page-toc-qlist a {
+    margin: 0;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--eea-toc-border);
+    border-radius: 3px;
+    font-size: 0.7rem;
+  }
+
+  /* The panel replaces the in-page "Table of contents" on wide screens */
+  html.has-page-toc .main-content details:has(#markdown-toc) { display: none; }
+}

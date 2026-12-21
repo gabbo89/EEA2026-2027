@@ -1,0 +1,52 @@
+{%- comment -%}
+  Extra <head> content, included by the theme's head.html.
+  - Light/dark theme: chosen before the page is painted (no flash), from the
+    visitor's last choice or, if none, from the operating-system setting.
+  - Right "On this page" panel: built by assets/js/page-toc.js
+    (disable on a page with `toc_panel: false` in its front matter).
+{%- endcomment -%}
+{% if page.print %}
+  <style>
+    @page {
+      @top-right {
+        content: "{{ site.title | default: 'Printable Docs' }}";
+        font-size: 10pt;
+        color: #666;
+      }
+    }
+  </style>
+  <script src="https://unpkg.com/pagedjs/dist/paged.polyfill.js"></script>
+  <link rel="stylesheet" href="{{ '/assets/css/print.css' | relative_url }}">
+{% else %}
+<script>
+  (function () {
+    var root = document.documentElement;
+    var siteDefault = "{{ site.color_scheme | default: 'light' }}";
+    root.setAttribute("data-default-theme", siteDefault);
+    {% if page.toc_panel == false %}root.setAttribute("data-toc-panel", "false");{% endif %}
+
+    /* Swap the Just the Docs stylesheet and mark <html> with the theme. */
+    window.eeaSetTheme = function (theme, persist) {
+      if (theme !== "dark" && theme !== "light") theme = siteDefault;
+      var link = document.querySelector('link[rel="stylesheet"][href*="/assets/css/just-the-docs-"]:not([href*="head-nav"])');
+      if (link) {
+        var file = theme === siteDefault ? "default" : theme;
+        link.href = link.href.replace(/just-the-docs-(default|light|dark)\.css/, "just-the-docs-" + file + ".css");
+      }
+      root.classList.remove("dark-mode", "light-mode");
+      root.classList.add(theme + "-mode");
+      root.setAttribute("data-theme", theme);
+      if (persist) { try { localStorage.setItem("theme", theme); } catch (e) {} }
+      document.dispatchEvent(new CustomEvent("eea:themechange", { detail: theme }));
+    };
+
+    var stored = null;
+    try { stored = localStorage.getItem("theme"); } catch (e) {}
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    window.eeaSetTheme(stored || (prefersDark ? "dark" : "light"), false);
+  })();
+</script>
+<script src="{{ '/assets/js/theme-switch.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/page-toc.js' | relative_url }}" defer></script>
+<link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
+{% endif %}

@@ -1,0 +1,16 @@
+{%- comment -%}
+  Live question box (Wooclap).
+  Usage in a page:
+    {% capture q %}Question text, *markdown* allowed{% endcapture %}
+    {% include wooclap.html id="L1-Q1" question=q %}
+  Optional: code="ABCDEF" to use another Wooclap event for this question only.
+  The event code and the on/off switch are set in _config.yml (wooclap: ...).
+{%- endcomment -%}
+{%- if site.wooclap.enabled -%}
+{%- assign wc_code = include.code | default: site.wooclap.event_code -%}
+<blockquote class="wooclap-title" id="{{ include.id | downcase }}">
+<p>Live question {{ include.id }}</p>
+{{ include.question | markdownify }}
+<p>Answer on <a href="https://www.wooclap.com/{{ wc_code }}" target="_blank" rel="noopener"><strong>wooclap.com/{{ wc_code }}</strong></a> (or go to wooclap.com and enter the code <code>{{ wc_code }}</code>). Vote first, then we discuss the answer together.</p>
+</blockquote>
+{%- endif -%}

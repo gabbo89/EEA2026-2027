@@ -1,0 +1,74 @@
+title: EEA aa2026-2027
+description: Tutorial for Bioinformatic Analysis of Epigenetics Data
+theme: just-the-docs
+color_scheme: "light"
+nav_enabled: true
+back_to_top: true
+back_to_top_text: "Back to top"
+exclude: 
+  - "backup/"
+  - "wooclap/"
+  - "README.md"
+  - "wooclap/"
+
+
+#"https://www.sisfvg.it/sites/default/files/logoUniud-small.png"
+logo: "/assets/images/logo.png"
+favicon_ico: "/assets/images/favicon.png"
+
+url: https://gabbo89.github.io/
+baseurl: "/EEA2026-2027"
+
+##aux_links:
+##  Template Repository: https://github.com/just-the-docs/just-the-docs-template
+#aux_links:
+#  "Analisi di Dati Epigenetici on GitHub":
+#    - "//github.com/gabbo89/EEA2025"
+aux_links:
+  "GitHub": "https://github.com/gabbo89/EEA2026-2027"
+aux_links_new_tab: true
+   #"<button id='theme-toggle' class='btn js-toggle-dark-mode' onclick='modeSwitcher()'>Toggle Theme</button>"
+#  "Preview dark color scheme":
+
+# Color scheme currently only supports "dark", "light"/nil (default), or a custom scheme that you define
+#color_scheme: nil
+#remote_theme: pdmosses/just-the-docs@light-switch
+
+callouts_level: quiet # or loud
+callouts:
+  highlight:
+    color: yellow
+  important:
+    title: Important
+    color: blue
+    opacity: 0.5
+  success:
+    title: Success
+    color: green
+  note:
+    title: Note
+    color: purple
+    opacity: 0.5
+  warning:
+    title: Warning
+    color: red
+  failed:
+    title: Failed
+    color: grey-dk
+  wooclap:
+    title: Live question
+    color: purple
+
+# Live questions answered on Wooclap during the lessons (see _includes/wooclap.html).
+# Set enabled: false to hide all the live-question boxes (e.g. after the course).
+wooclap:
+  enabled: true
+  event_code: "EEA2027"   # replace with the code of your Wooclap event
+
+footer_content: "Copyright &copy; 2027 Gabriele Magris."
+
+# For copy button on code
+enable_copy_code_button: true
+
+heading_anchors: true
+
