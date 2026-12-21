@@ -3,7 +3,7 @@
 This is the github page for the course "Analisi Bioinformatica di Dati Epigenetici" (Bioinformatics Analysis of Epigenetic Data) held at the University of Udine (A.A. 2026-2027).
 
 
-# add a figure of methylation 
+# maintenance of DNA methylation 
 
 ![metilazione](/assets/images/Picture1.png)
 
